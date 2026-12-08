@@ -65,6 +65,25 @@ class PublicIdentityTests(unittest.TestCase):
                 self.assertNotRegex(text, re.compile(r"(?<!LST )Camino Planner"))
                 self.assertNotIn("LSTCamino", text)
 
+    def test_public_pages_advertise_the_live_app_store_listing(self):
+        app_store_url = "https://apps.apple.com/app/id6804628214"
+        smart_banner = '<meta name="apple-itunes-app" content="app-id=6804628214">'
+
+        for path in PUBLIC_PAGES:
+            with self.subTest(path=path.relative_to(ROOT)):
+                self.assertIn(smart_banner, path.read_text(encoding="utf-8"))
+
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(home.count(f'href="{app_store_url}"'), 2)
+        self.assertEqual(home.count("Download on the App Store"), 2)
+
+        catalog = json.loads((ROOT / "translations.json").read_text(encoding="utf-8"))
+        for language in SUPPORTED_LANGUAGES[1:]:
+            with self.subTest(language=language):
+                self.assertTrue(
+                    catalog["pages"]["home"][language]["Download on the App Store"]
+                )
+
     def test_iphone_settings_uses_the_installed_app_name(self):
         support = (ROOT / "support" / "index.html").read_text(encoding="utf-8")
         privacy = (ROOT / "privacy" / "index.html").read_text(encoding="utf-8")

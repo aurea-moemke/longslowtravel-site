@@ -37,6 +37,11 @@ Use `LST Camino` for iPhone Settings, not the longer App Store name.
 The site is plain HTML, CSS, and JavaScript. It has no build step, external font
 request, analytics script, or cookie dependency.
 
+The landing-page hero and final call to action link directly to the live App
+Store listing at `https://apps.apple.com/app/id6804628214`. Every public page
+also carries Apple's Smart App Banner metadata for app ID `6804628214`. Keep
+both identifiers covered by the regression suite if the listing ever changes.
+
 The landing page uses seven current, real iOS screenshots for Journeys, the
 available Routes list, template creation, the full itinerary map, itinerary
 days, the elevation profile, and a created personal schedule. Together they
