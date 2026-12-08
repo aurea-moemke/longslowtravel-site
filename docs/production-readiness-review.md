@@ -226,6 +226,7 @@ Its governing regulation was repealed from 20 July 2025.
    preparation and airplane-mode test on a physical iPhone.
 5. Push this release branch and open a GitHub PR. Merge when approved; confirm
    the configured GitHub Pages deployment from main and check public pages.
-6. Add a real public App Store link only when it exists. The site intentionally
-   has no fabricated download link. Website-only changes need no database
-   migration, content bootstrap or Render deployment.
+6. The live App Store listing is now linked from the landing-page hero and final
+   call to action, and every public page exposes the iOS Smart App Banner for app
+   ID `6804628214`. Website-only changes need no database migration, content
+   bootstrap or Render deployment.
