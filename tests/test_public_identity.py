@@ -315,13 +315,13 @@ class PublicIdentityTests(unittest.TestCase):
     def test_home_page_uses_the_supplied_real_app_screenshots(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         screenshots = (
-            "lst-camino-journeys.png",
-            "lst-camino-routes.png",
-            "lst-camino-template-create.png",
-            "lst-camino-itinerary-map.png",
-            "lst-camino-itinerary-days-current.png",
-            "lst-camino-elevation-profile-current.png",
-            "lst-camino-my-schedule.png",
+            "lst-camino-schedule.jpg",
+            "lst-camino-trail-mode.jpg",
+            "lst-camino-route-choices.jpg",
+            "lst-camino-sarria-choices.jpg",
+            "lst-camino-stage-editing.jpg",
+            "lst-camino-elevation.jpg",
+            "lst-camino-favorite-stays.jpg",
         )
 
         for filename in screenshots:
@@ -330,11 +330,13 @@ class PublicIdentityTests(unittest.TestCase):
                 self.assertIn(f'assets/{filename}', home)
                 self.assertTrue(asset.is_file())
                 self.assertGreater(asset.stat().st_size, 100_000)
-                self.assertEqual(asset.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
+                self.assertEqual(asset.read_bytes()[:3], b"\xff\xd8\xff")
 
         self.assertNotIn("route-window app-screen", home)
         self.assertNotIn("assets/lst-camino-day-map.png", home)
         self.assertEqual(home.count('class="screen-frame"'), len(screenshots))
+        self.assertIn('width="825" height="1792" fetchpriority="high"', home)
+        self.assertEqual(home.count('loading="lazy" decoding="async"'), len(screenshots) - 1)
 
     def test_feature_cards_do_not_imitate_app_screens(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -347,16 +349,15 @@ class PublicIdentityTests(unittest.TestCase):
         self.assertNotIn(".profile-art", stylesheet)
         self.assertNotIn(".offline-chip", stylesheet)
 
-    def test_screenshot_frames_crop_simulator_edges(self):
+    def test_screenshot_frames_preserve_the_frameless_captures(self):
         stylesheet = (ROOT / "styles.css").read_text(encoding="utf-8")
 
         self.assertIn(".screen-frame", stylesheet)
         self.assertIn("overflow: hidden", stylesheet)
-        self.assertIn("width: calc(100% + 10px)", stylesheet)
-        self.assertIn("margin: -5px", stylesheet)
+        self.assertIn(".screen-frame img { display: block; width: 100%; height: auto; }", stylesheet)
         self.assertNotRegex(
             stylesheet,
-            r"(?:journeys-capture|route-capture)[^}]*transform:",
+            r"(?:hero-capture|route-capture)[^}]*transform:",
         )
         self.assertNotRegex(
             stylesheet,

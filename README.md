@@ -43,16 +43,12 @@ Store listing at `https://apps.apple.com/app/id6804628214`. Every public page
 also carries Apple's Smart App Banner metadata for app ID `6804628214`. Keep
 both identifiers covered by the regression suite if the listing ever changes.
 
-The landing page uses seven current, real iOS screenshots for Journeys, the
-available Routes list, template creation, the full itinerary map, itinerary
-days, the elevation profile, and a created personal schedule. Together they
-show the actual route-selection and template-to-schedule flow. Keep those
-checked-in assets synchronized with the public app UI when screenshots are
-refreshed.
-The screenshot frames crop the simulator's outer black edge without modifying
-the source PNG files and keep every screenshot level rather than tilted. The
-feature cards intentionally use brand color, type, and abstract decoration
-instead of hand-built app-screen illustrations.
+The landing page uses release 1.2 captures from the English app. The hero shows
+a personal schedule, the offline feature shows Trail Mode, and the gallery
+shows the route library, free Sarria itineraries, stage editing, elevation, and
+saved lodging. The page localizes the captions and image descriptions in all
+six languages. Its JPEG assets retain the full app screen and map attribution.
+Keep them synchronized with the public app UI when screenshots are refreshed.
 
 The route library follows the purchase model: Camino Francés, Camino
 Finisterre, and Camino Português are the three paid route packs. The single
