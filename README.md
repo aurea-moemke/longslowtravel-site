@@ -29,6 +29,7 @@ Use `LST Camino` for iPhone Settings, not the longer App Store name.
 ## Pages
 
 - `/` — branded LST Camino Planner landing page
+- `/sarria-to-santiago/` — five-day Classic and nine-day Gentle walking guide
 - `/support/` — public support, troubleshooting, and account-deletion guidance
 - `/privacy/` — privacy policy aligned with the archived build 42 privacy report,
   current privacy manifests, and production behavior
@@ -61,7 +62,7 @@ than presenting them as separate purchases.
 The developer-history card uses the original Camino Pilgrim app icon supplied
 by its developer rather than a generated monogram.
 
-The landing and support pages are available in English, German, Spanish,
+The landing, Sarria guide and support pages are available in English, German, Spanish,
 French, Italian, and Portuguese. The visitor can choose a language in the site
 navigation; otherwise the site follows the saved choice or browser preference.
 English is the fallback. The privacy policy remains authoritative in English,

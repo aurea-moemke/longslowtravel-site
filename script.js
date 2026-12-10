@@ -81,7 +81,7 @@ function preserveLanguageInLinks(language) {
 
 function addLanguageAlternates(language, page) {
   const canonical = document.querySelector('link[rel="canonical"]');
-  if (!canonical || !["home", "support"].includes(page)) return;
+  if (!canonical || !["home", "support", "sarriaGuide"].includes(page)) return;
 
   supportedLanguages.forEach((code) => {
     const alternate = document.createElement("link");
