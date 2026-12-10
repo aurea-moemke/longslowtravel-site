@@ -9,6 +9,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_PAGES = (
     ROOT / "index.html",
+    ROOT / "sarria-to-santiago" / "index.html",
     ROOT / "support" / "index.html",
     ROOT / "privacy" / "index.html",
     ROOT / "imprint" / "index.html",
@@ -76,6 +77,8 @@ class PublicIdentityTests(unittest.TestCase):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertEqual(home.count(f'href="{app_store_url}"'), 2)
         self.assertEqual(home.count("Download on the App Store"), 2)
+        guide = (ROOT / "sarria-to-santiago/index.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{app_store_url}"', guide)
 
         catalog = json.loads((ROOT / "translations.json").read_text(encoding="utf-8"))
         for language in SUPPORTED_LANGUAGES[1:]:
@@ -228,10 +231,14 @@ class PublicIdentityTests(unittest.TestCase):
         for language in SUPPORTED_LANGUAGES:
             self.assertIn(language, catalog["ui"])
             self.assertIn(language, catalog["shared"])
-            for page in ("home", "support", "privacy", "imprint"):
+            for page in ("home", "sarriaGuide", "support", "privacy", "imprint"):
                 self.assertIn(language, catalog["metadata"][page])
 
-        for page, relative_path in (("home", "index.html"), ("support", "support/index.html")):
+        for page, relative_path in (
+            ("home", "index.html"),
+            ("sarriaGuide", "sarria-to-santiago/index.html"),
+            ("support", "support/index.html"),
+        ):
             localized = catalog["pages"][page]
             expected_keys = set(localized["de"])
             self.assertTrue(expected_keys)
